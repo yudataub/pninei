@@ -11,9 +11,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="פניני הפרשה">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="icon" type="image/png" sizes="192x192" href="https://www.kol-toda.co.il/kol-toda-img-2/pninei/app/icon-192.png">
-<link rel="apple-touch-icon" href="https://www.kol-toda.co.il/kol-toda-img-2/pninei/app/apple-180.png">
-<meta property="og:image" content="https://www.kol-toda.co.il/kol-toda-img-2/pninei/app/og.jpg">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-180.png">
+<meta property="og:image" content="https://www.kol-toda.co.il/pninei/app/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=Suez+One&display=swap" rel="stylesheet">
@@ -127,7 +127,7 @@ body.open .sheet{transform:none;visibility:visible;transition:transform .25s cub
 </head>
 <body>
 <div class="ob" id="ob" hidden>
-  <img src="https://www.kol-toda.co.il/kol-toda-img-2/pninei/app/logo-512.png" alt="" width="128" height="128">
+  <img src="logo-512.png" alt="" width="128" height="128">
   <h2>פניני הפרשה</h2>
   <p>מבדקים ומשחקים לכל פרשה</p>
   <div class="q">באיזו כיתה אתם?</div>
@@ -137,7 +137,7 @@ body.open .sheet{transform:none;visibility:visible;transition:transform .25s cub
 
 <header class="top">
   <div class="bar">
-    <img src="https://www.kol-toda.co.il/kol-toda-img-2/pninei/app/logo-512.png" alt="" width="46" height="46">
+    <img src="logo-512.png" alt="" width="46" height="46">
     <h1>פניני הפרשה</h1>
     <button class="gchip" id="gchip" type="button" aria-label="החלפת כיתה"></button>
   </div>
@@ -580,7 +580,7 @@ fetch(C.API_URL + '?action=boards').then(function(r){ return r.json(); }).then(f
       <div id="instOther" hidden>
         <p>בתפריט הדפדפן (⋮) בוחרים <b>"הוספה למסך הבית"</b> או <b>"התקנת האפליקציה"</b>.</p>
       </div>
-      <a class="btn alt" href="pninei.apk" download id="apkBtn">קובץ התקנה לאנדרואיד (APK)</a>
+      <a class="btn alt" href="https://github.com/yudataub/kol-apps/releases/download/pninei/pninei.apk" id="apkBtn">קובץ התקנה לאנדרואיד (APK)</a>
       <p style="margin:8px 0 0;font-size:13.5px" id="apkNote">למי שמעדיף קובץ התקנה: מורידים, פותחים ומאשרים התקנה ממקור שאינו החנות. גרסה 1.0.</p>
     </div>
     <div class="card">
