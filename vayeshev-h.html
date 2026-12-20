@@ -1595,6 +1595,7 @@ function boyCheer() {
 }
 
 function renderBonus() {
+  sendFinalEarly();   // 20.12: נשמר גם בלי ללחוץ על לסיום המבדק
   screen.innerHTML =
     '<div class="celebrate"><div class="emoji">🌍</div><h2>סיימתם את כל השאלות!</h2></div>' +
     '<div class="bonus-box">' +
@@ -1673,8 +1674,28 @@ function ccRefresh(payload) {
     ccShow(scholars || [], payload);
   }).catch(function(){ refreshLeaderboard(); });
 }
+// ---------- 20.12 (המשתמש): הציון נשלח כבר כשעונים על השאלה האחרונה ----------
+// עד עכשיו נשלח רק בלחיצה על "לסיום המבדק", וילדים שסגרו את הדף לפני כן (נעה, מקץ וויחי) לא קיבלו כתר.
+var finalSend = null;   // {p: payload, pr: הבטחת השליחה} - נשלח פעם אחת, ומסך הסיום משתמש באותה שליחה
+function sendFinalEarly() {
+  if (finalSend) return;
+  try {
+    var isClass = state.mode === 'class', who = isClass ? state.classroom : state.student;
+    if (!who) return;
+    var p = { id: who.id, name: who.name, cls: who.cls, school: who.school,
+      score: Math.round(state.points / (TOTAL_QUESTIONS * 10) * 100), game: isClass ? CONFIG.CLASS_GAME_ID : CONFIG.GAME_ID };
+    if (!isClass && p.score >= CONFIG.PASS_SCORE) {
+      if (typeof ccRemember === 'function') ccRemember(who);
+      if (typeof safeSet === 'function') safeSet('pninei-pass-' + CONFIG.GAME_ID, '1');
+    }
+    finalSend = { p: p, pr: sendScore(p) };
+  } catch (e) { finalSend = null; }
+}
 function sendWithStatus(payload) {
-  sendScore(payload).then(function(ok){
+  var pr = (finalSend && finalSend.p.game === payload.game && finalSend.p.score === payload.score && finalSend.p.name === payload.name)
+    ? finalSend.pr : sendScore(payload);   // 20.12: כבר נשלח בסוף השאלות - לא שולחים פעמיים
+  finalSend = null;
+  pr.then(function(ok){
     var st = document.getElementById('sendStatus');
     if (!st) return;
     if (ok) { st.textContent = 'נשמר בהצלחה! ✅'; if (document.getElementById('ccBox')) ccRefresh(payload); else refreshLeaderboard(); return; }
@@ -1739,7 +1760,7 @@ function renderFinish() {
     top += '<div class="result-badge">🌟 כל הכבוד – פתרתם את כל החידות!</div>' +
       '<p>במשחק הזה יש עדיין פחות מ-8 חידות, ולכן הוא לא נותן כתר. כתרים מקבלים במבדקים של הכיתות 👑</p>';
   } else if (score >= CONFIG.PASS_SCORE) {
-    ccRemember(who);
+    if (!finalSend) ccRemember(who);   // 20.12: כבר נזכר לפני השליחה המוקדמת
     top += '<div class="crowns-box" id="ccBox"><div class="big">👑</div>כל הכבוד! הוספתם כתר לכיתה ' + escapeHtml(clsLabel(who.cls)) + '!</div>' +
       '<div class="hint-note">🎓 ואם זה מבדק שעוד לא עברתם – יש לכם עוד כתר בלוח התלמידים! (עשרה כתרים = תלמיד חכם 🎓)</div>' + pcFinishHtml();
   } else {
@@ -1769,6 +1790,7 @@ function backLink() {
 
 function boot() {
   state.mode = null;
+  finalSend = null;
   screen.innerHTML =
     '<h2>איך משחקים היום?</h2>' +
     '<button class="mode-btn" id="modeClass" type="button"><span class="mode-ic">🏫</span><span><b>משחק כיתתי</b><small>כל הכיתה עונה יחד, והכיתה מקבלת ציון</small></span></button>' +
